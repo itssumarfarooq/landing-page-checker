@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Landing Page Checker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="site">
+        <img src="icons/48.png" alt="" width="26" height="26" />
+        <span id="host">This page</span>
+      </div>
+      <nav role="tablist" aria-label="Tools">
+        <button role="tab" id="t-check" aria-controls="p-check" aria-selected="true">Check</button>
+        <button role="tab" id="t-link" aria-controls="p-link" aria-selected="false" tabindex="-1">UTM builder</button>
+      </nav>
+    </header>
+
+    <main id="p-check" role="tabpanel" aria-labelledby="t-check">
+      <section id="verdict" aria-live="polite">
+        <h1 id="v-title">Checking this page</h1>
+        <p id="v-text">This takes a second.</p>
+      </section>
+      <fieldset id="channels">
+        <legend>Where will your ads run?</legend>
+        <label><input type="checkbox" value="google" />Google</label>
+        <label><input type="checkbox" value="meta" />Meta</label>
+        <label><input type="checkbox" value="tiktok" />TikTok</label>
+      </fieldset>
+      <div id="results"></div>
+      <section id="click">
+        <h2>Click tracking test</h2>
+        <p id="click-text">Reloads this page the way an ad click opens it, then checks that the tracking details survive. It shows up as one test visit in the site's analytics.</p>
+        <button id="run-click" class="quiet">Run the test</button>
+      </section>
+      <div class="bar">
+        <button id="copy" class="main">Copy report</button>
+        <button id="again" class="quiet">Check again</button>
+      </div>
+    </main>
+
+    <main id="p-link" role="tabpanel" aria-labelledby="t-link" hidden>
+      <h1>UTM link builder</h1>
+      <p>So your analytics can tell which ad brought each visitor.</p>
+      <div class="pick" role="group" aria-label="Ad platform">
+        <button data-p="meta" aria-pressed="true">Meta</button>
+        <button data-p="google" aria-pressed="false">Google</button>
+        <button data-p="tiktok" aria-pressed="false">TikTok</button>
+      </div>
+      <label class="f">Page address<input id="l-url" type="url" spellcheck="false" /></label>
+      <div class="two">
+        <label class="f">Source<input data-k="utm_source" spellcheck="false" /></label>
+        <label class="f">Medium<input data-k="utm_medium" spellcheck="false" /></label>
+      </div>
+      <label class="f">Campaign<input data-k="utm_campaign" spellcheck="false" /></label>
+      <label class="f">Ad set or keyword<input data-k="utm_term" spellcheck="false" /></label>
+      <label class="f">Ad<input data-k="utm_content" spellcheck="false" /></label>
+      <p class="hint" id="l-hint"></p>
+      <output id="l-out"></output>
+      <div class="bar"><button id="l-copy" class="main">Copy link</button></div>
+    </main>
+
+    <footer>
+      <span>Nothing leaves your browser.</span>
+      <a href="https://rankital.co/resources/landing-page-checker" target="_blank" rel="noopener">Made by Rankital</a>
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Landing Page Checker by Rankital: Pixel, GA4, UTM Builder",
+  "short_name": "Page Checker",
+  "version": "1.0.0",
+  "description": "Landing page checker for ads. Test Meta Pixel, GA4, Google Ads tag and speed in one click, get plain fixes and build UTM links.",
+  "homepage_url": "https://rankital.co/resources/landing-page-checker",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Check this landing page before you run ads",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
